@@ -31,12 +31,19 @@ The six tools cover trading fees, trading risk and position sizing, profit and l
 
 The trading fee defaults are illustrative and unverified. Optional source URL and effective-date fields are user notes; TradeWise PH does not verify them. The investment projection assumes a constant hypothetical return and is not a forecast or guarantee. The Trade Planner uses manually entered prices, a simple adverse slippage assumption, and user-entered board-lot/tick assumptions. Its calculations reuse the trading-fee calculator and use binary search over whole share lots for automatic sizing. The displayed break-even is mathematical; tick adjustment is only applied when the user enters a tick assumption. Loss at a stop may be exceeded due to gaps, liquidity, or failed execution. No account, market feed, or transaction connection is made.
 
+## Learning Center
+
+Open `/learn` for 90 activities across six phases, a searchable trading glossary, exercises, quizzes, readiness reflection and a personal rulebook. The dashboard uses progress stored on this device. Open `/brokers` to research Philippine participants and compare up to three entries.
+
+Use `/learn/progress` to export or restore learning data. The shared trading record backup is still pending. See the [curriculum and scoring](docs/LEARNING_CURRICULUM.md), [educational sources](docs/EDUCATIONAL_SOURCES.md) and [market and broker references](docs/MARKET_REFERENCE.md).
+
 ## Checks
 
 Run these from `frontend/`:
 
 ```powershell
 npm test
+npm run test:content
 npm run lint
 npm run typecheck
 npm run build

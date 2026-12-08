@@ -8,7 +8,7 @@ import { Progress } from '@/components/ui/progress'
 import { formatNumber, formatPHP } from '@/utils/format-currency'
 
 export function EmergencyFundPage() {
-  const { form, resetDefaults } = usePersistedCalculatorForm('emergency-fund', emergencyFundSchema, DEFAULT_EMERGENCY_FUND)
+  const { form, resetDefaults, exerciseMode } = usePersistedCalculatorForm('emergency-fund', emergencyFundSchema, DEFAULT_EMERGENCY_FUND)
   const { result, valid, calculationError } = useLiveResult(form, emergencyFundSchema, calculateEmergencyFund)
   const copyText = result ? [
     `Emergency fund target: ${formatPHP(result.target)}`,
@@ -20,7 +20,7 @@ export function EmergencyFundPage() {
 
   return <CalculatorLayout
     title="Emergency fund calculator"
-    category="Personal finance"
+    category={exerciseMode ? "Hypothetical learning exercise" : "Personal finance"}
     description="Estimate a savings cushion using essential monthly expenses, current savings, and your contribution plan."
     onReset={resetDefaults}
     copyText={copyText}

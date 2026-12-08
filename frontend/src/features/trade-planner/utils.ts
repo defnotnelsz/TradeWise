@@ -12,6 +12,13 @@ export const demoPlan: TradePlan = {
 export function feeInput(p: TradePlan, price: number, quantity: number, sidePrice = price): TradingFeeInputs {
   return { ...p.fees, purchasePrice: price, sellingPrice: sidePrice, quantity }
 }
+
+export function scenarioOutcome(plan: TradePlan, price: number, shares: number) {
+  const rate = new Decimal(plan.slippagePercent).div(100)
+  const entry = new Decimal(plan.entry).mul(new Decimal(1).plus(rate)).toNumber()
+  const exit = new Decimal(price).mul(new Decimal(1).minus(rate)).toNumber()
+  return calculateTradingFees(feeInput(plan, entry, shares, exit))
+}
 function fees(p: TradePlan, price: number, quantity: number, side: 'buy' | 'sell'): number {
   if (quantity <= 0) return 0
   const result = calculateTradingFees(feeInput(p, price, quantity, price))

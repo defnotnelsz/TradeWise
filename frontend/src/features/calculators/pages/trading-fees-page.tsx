@@ -19,7 +19,7 @@ function FeeBar({ label, fees, total }: { label: string; fees: Array<{ label: st
 }
 
 export function TradingFeesPage() {
-  const { form, resetDefaults } = usePersistedCalculatorForm('trading-fees', tradingFeeSchema, DEFAULT_TRADING_FEES)
+  const { form, resetDefaults, exerciseMode } = usePersistedCalculatorForm('trading-fees', tradingFeeSchema, DEFAULT_TRADING_FEES)
   const { result, valid, calculationError } = useLiveResult(form, tradingFeeSchema, calculateTradingFees)
   const feeStatus = form.watch('verificationStatus')
   const metadata = form.getValues()
@@ -47,7 +47,7 @@ export function TradingFeesPage() {
 
   return <CalculatorLayout
     title="Trading fee calculator"
-    category="Trading tools"
+    category={exerciseMode ? "Hypothetical learning exercise" : "Trading tools"}
     description="Estimate buying and selling costs and compare gross results with an after-fee estimate for Philippine stocks."
     onReset={resetDefaults}
     copyText={copyText}

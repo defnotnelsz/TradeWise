@@ -1,4 +1,5 @@
-import { ArrowDownRight, ArrowRight, ArrowUpRight, BookOpen, ChevronDown, CircleHelp, Clock3, ShieldCheck, Sparkles, TrendingUp } from 'lucide-react'
+import { DashboardLearning } from '@/features/learning/components'
+import { ArrowDownRight, ArrowRight, ArrowUpRight, ChevronDown, CircleHelp, Clock3, ShieldCheck, Sparkles, TrendingUp } from 'lucide-react'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
@@ -63,7 +64,6 @@ function Overview() {
         <Card className="min-h-[138px]"><CardHeader className="flex-row items-center justify-between"><CardTitle className="text-xs font-medium text-muted-foreground">Realized P&amp;L</CardTitle><span className="grid size-8 place-items-center rounded-lg bg-secondary text-secondary-foreground"><TrendingUp size={16}/></span></CardHeader><CardContent><div className="text-[23px] font-semibold tracking-tight">+₱650<span className="ml-1 text-sm text-muted-foreground">.00</span></div><p className="mt-2 text-[11px] text-muted-foreground">From sample closed trades</p></CardContent></Card>
         <Card className="min-h-[138px]"><CardHeader className="flex-row items-center justify-between"><CardTitle className="text-xs font-medium text-muted-foreground">Risk budget used</CardTitle><span className="grid size-8 place-items-center rounded-lg bg-[#dbbb7b]/15 text-[#caa65f]"><ShieldCheck size={16} /></span></CardHeader><CardContent><div className="text-[23px] font-semibold tracking-tight">1.2<span className="text-sm font-medium text-muted-foreground"> / 2.0%</span></div><Progress value={60} className="mt-2.5 h-1.5 [&>div]:bg-[#d5b77d]"/><p className="mt-2 text-[10px] text-muted-foreground">Of your planned portfolio risk</p></CardContent></Card>
         <Card className="min-h-[138px]"><CardHeader className="flex-row items-center justify-between"><CardTitle className="text-xs font-medium text-muted-foreground">Emergency fund</CardTitle><span className="grid size-8 place-items-center rounded-lg bg-[#d5b77d]/15 text-[#caa65f]"><ShieldCheck size={16}/></span></CardHeader><CardContent><div className="flex items-baseline justify-between"><span className="text-[20px] font-semibold tracking-tight">₱42,000</span><span className="text-[10px] text-muted-foreground">of ₱90,000</span></div><Progress value={47} className="mt-2.5 h-1.5 [&>div]:bg-[#d5b77d]"/><p className="mt-2 text-[10px] text-muted-foreground">47% of sample savings target</p></CardContent></Card>
-        <Card className="min-h-[138px]"><CardHeader className="flex-row items-center justify-between"><CardTitle className="text-xs font-medium text-muted-foreground">Learning streak</CardTitle><span className="grid size-8 place-items-center rounded-lg bg-[#d5b77d]/15 text-[#caa65f]"><Sparkles size={16} /></span></CardHeader><CardContent><div className="text-[23px] font-semibold tracking-tight">5 <span className="text-sm font-medium text-muted-foreground">days</span></div><div className="mt-2 flex items-center gap-1 text-[11px] text-muted-foreground">Keep it going — <span className="text-foreground">you’re on a roll.</span></div></CardContent></Card>
       </section>
 
       <section className="mt-4 grid gap-4 xl:grid-cols-[1.55fr_1fr]">
@@ -94,7 +94,7 @@ function Overview() {
       </section>
 
       <section className="mt-4 grid gap-4 pb-8 xl:grid-cols-[1.55fr_1fr]">
-        <Card className="overflow-hidden border-primary/15 bg-gradient-to-br from-card to-primary/[0.045]"><CardContent className="flex items-center gap-4 p-5"><div className="grid size-10 shrink-0 place-items-center rounded-xl bg-primary/10 text-primary"><BookOpen size={18}/></div><div className="min-w-0 flex-1"><div className="flex items-center gap-2"><p className="text-xs font-semibold">A 5-minute money lesson</p><Badge className="border-primary/15 bg-primary/10 px-2 py-0.5 text-[9px] text-primary">For you</Badge></div><p className="mt-1 text-[11px] text-muted-foreground">Learn how position sizing can help protect your capital.</p><div className="mt-2 flex items-center gap-2"><Progress value={27} className="h-1.5 flex-1"/><span className="whitespace-nowrap text-[9px] text-muted-foreground">4 of 15 lessons · demo</span></div></div><Link aria-label="Open learning center" to="/learn" className="rounded-full p-2 text-primary hover:bg-primary/10"><ArrowRight size={17}/></Link></CardContent></Card>
+        <DashboardLearning />
         <div className="flex items-center justify-center gap-2 px-3 text-center text-[10px] text-muted-foreground"><CircleHelp size={13}/><span>Made for learning. Not financial advice or a recommendation to trade.</span></div>
       </section>
     </>

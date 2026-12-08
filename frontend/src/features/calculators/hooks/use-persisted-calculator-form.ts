@@ -2,6 +2,8 @@ import { useEffect, useRef } from 'react'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useForm, type DefaultValues, type FieldValues, type Resolver, type UseFormReturn } from 'react-hook-form'
 import { z } from 'zod'
+import { useLocation } from 'react-router-dom'
+import { brokerFeeExercise, exerciseCalculators } from '@/features/learning/exercises'
 
 const STORAGE_VERSION = 1
 
@@ -24,10 +26,17 @@ export function usePersistedCalculatorForm<TValues extends FieldValues>(
   id: string,
   schema: z.ZodType<TValues>,
   defaults: TValues,
-): { form: UseFormReturn<TValues, undefined, TValues>; resetDefaults: () => void } {
+): { form: UseFormReturn<TValues, undefined, TValues>; resetDefaults: () => void; exerciseMode: boolean } {
   const storageKey = `tradewise:calculator:v${STORAGE_VERSION}:${id}`
+  const { search } = useLocation()
+  const requested = new URLSearchParams(search).get('exercise')
+  const preset = id === 'trading-fees' && requested === brokerFeeExercise.slug ? brokerFeeExercise
+    : Object.hasOwn(exerciseCalculators, id) ? exerciseCalculators[id as keyof typeof exerciseCalculators] : undefined
+  const parsed = preset?.slug === requested ? schema.safeParse(preset?.values) : null
+  const exerciseValues = parsed?.success ? parsed.data : null
+  const exerciseMode = exerciseValues !== null
   const initialValues = useRef<TValues | null>(null)
-  if (initialValues.current === null) initialValues.current = readStoredValues(storageKey, schema, defaults)
+  if (initialValues.current === null) initialValues.current = exerciseValues ?? readStoredValues(storageKey, schema, defaults)
 
   const form = useForm<TValues, undefined, TValues>({
     defaultValues: initialValues.current as DefaultValues<TValues>,
@@ -37,6 +46,7 @@ export function usePersistedCalculatorForm<TValues extends FieldValues>(
   })
 
   useEffect(() => {
+    if (exerciseMode) return
     const subscription = form.watch((values) => {
       try {
         window.localStorage.setItem(storageKey, JSON.stringify({ version: STORAGE_VERSION, values }))
@@ -45,7 +55,7 @@ export function usePersistedCalculatorForm<TValues extends FieldValues>(
       }
     })
     return () => subscription.unsubscribe()
-  }, [form, storageKey])
+  }, [exerciseMode, form, storageKey])
 
-  return { form, resetDefaults: () => form.reset(defaults) }
+  return { form, resetDefaults: () => form.reset(exerciseValues ?? defaults), exerciseMode }
 }

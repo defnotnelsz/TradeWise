@@ -9,7 +9,8 @@
     "preview": "vite preview",
     "lint": "eslint .",
     "typecheck": "tsc -b --pretty",
-    "test": "vitest run --config vitest.config.ts"
+    "test": "vitest run --config vitest.config.ts",
+    "test:content": "vitest run --config vitest.config.ts src/features/learning/content/registry.test.ts"
   },
   "dependencies": {
     "@hookform/resolvers": "^7.0.12",

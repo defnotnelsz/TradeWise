@@ -40,10 +40,24 @@
 - [ ] Complete mobile and browser review of all Trade Planner routes.
 - [ ] Re-run all checks successfully after the final changes.
 
+## Milestone 4 - Trading records and performance analytics (in progress)
+
+- [x] Add the initial portfolio, ledger, journal, watchlist and analytics routes.
+- [ ] Complete transaction editing, journal and watchlist management, plan linking, performance analytics, shared backup and final verification.
+
+## Milestone 5 - Trading education and Learning Center
+
+- [x] Add the 90-day roadmap, six phases and reusable lesson pages.
+- [x] Add daily knowledge checks, six phase assessments, final assessment and local progress history.
+- [x] Add glossary, resource directory, Philippine market guide, broker research and comparison.
+- [x] Add temporary calculator and planner exercises, practice journal and research watchlist entry points.
+- [x] Add learning preferences, bookmarks, notes, readiness reflection, rulebook and dashboard shortcuts.
+- [x] Add validated learning JSON export and restore.
+- [ ] Connect learning data to the shared trading record backup once available.
+- [ ] Independently review all lesson content and resolve pending regulatory, broker and market references.
+
 ## Future milestones
 
-- [ ] Milestone 4 - Trading records and performance analytics.
-- [ ] Milestone 5 - Trading education.
 - [ ] Milestone 6 - Paper trading.
 - [ ] Milestone 7 - Frontend completion.
 - [ ] Milestone 8 - Flask backend.

@@ -7,7 +7,7 @@ import { CalculatorLayout, FormulaLine, NumberField, ResultMetric, ResultRows, S
 import { formatNumber, formatPHP } from '@/utils/format-currency'
 
 export function TradingRiskPage() {
-  const { form, resetDefaults } = usePersistedCalculatorForm('trading-risk', tradingRiskSchema, DEFAULT_TRADING_RISK)
+  const { form, resetDefaults, exerciseMode } = usePersistedCalculatorForm('trading-risk', tradingRiskSchema, DEFAULT_TRADING_RISK)
   const { result, valid, calculationError } = useLiveResult(form, tradingRiskSchema, calculateTradingRisk)
   const input = form.getValues()
   const copyText = result ? [
@@ -22,7 +22,7 @@ export function TradingRiskPage() {
 
   return <CalculatorLayout
     title="Trading risk and position size"
-    category="Trading tools"
+    category={exerciseMode ? "Hypothetical learning exercise" : "Trading tools"}
     description="Estimate a long-only position size from your capital, risk limit, entry, stop-loss, and target assumptions."
     onReset={resetDefaults}
     copyText={copyText}
