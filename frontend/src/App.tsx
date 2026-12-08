@@ -14,6 +14,7 @@ const ProfitLossPage = lazy(() => import('@/features/calculators/pages/profit-lo
 const RiskRewardPage = lazy(() => import('@/features/calculators/pages/risk-reward-page').then((module) => ({ default: module.RiskRewardPage })))
 const EmergencyFundPage = lazy(() => import('@/features/calculators/pages/emergency-fund-page').then((module) => ({ default: module.EmergencyFundPage })))
 const CompoundInterestPage = lazy(() => import('@/features/calculators/pages/compound-interest-page').then((module) => ({ default: module.CompoundInterestPage })))
+const TradePlannerPage = lazy(() => import('@/features/trade-planner/page').then((module) => ({ default: module.TradePlannerPage })))
 
 export default function App() {
   const { theme, toggleTheme } = useTheme()
@@ -36,6 +37,7 @@ export default function App() {
               <Route path="/calculators/risk-reward" element={<RiskRewardPage />} />
               <Route path="/calculators/emergency-fund" element={<EmergencyFundPage />} />
               <Route path="/calculators/compound-interest" element={<CompoundInterestPage />} />
+              <Route path="/trade-planner/*" element={<TradePlannerPage />} />
               <Route path="/portfolio" element={<PreviewPage title="Portfolio tracker" />} />
               <Route path="/journal" element={<PreviewPage title="Trading journal" />} />
               <Route path="/watchlist" element={<PreviewPage title="Investment watchlist" />} />

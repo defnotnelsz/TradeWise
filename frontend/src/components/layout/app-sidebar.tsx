@@ -1,4 +1,4 @@
-import { BookOpen, Calculator, CircleHelp, LayoutDashboard, PanelLeftClose, PanelLeftOpen, PieChart, Settings2, ShieldCheck, Wallet } from 'lucide-react'
+import { BookOpen, Calculator, CircleHelp, LayoutDashboard, PanelLeftClose, PanelLeftOpen, PieChart, Settings2, ShieldCheck, Wallet, ClipboardList } from 'lucide-react'
 import { NavLink } from 'react-router-dom'
 import { Brand } from '@/components/brand'
 import { Button } from '@/components/ui/button'
@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/button'
 const groups = [
   { title: 'Workspace', items: [
     { label: 'Overview', to: '/', icon: LayoutDashboard, end: true },
+    { label: 'Trade Planner', to: '/trade-planner', icon: ClipboardList },
     { label: 'Calculators', to: '/calculators', icon: Calculator },
     { label: 'My portfolio', to: '/portfolio', icon: Wallet },
     { label: 'Watchlist', to: '/watchlist', icon: PieChart },

@@ -1,6 +1,6 @@
 # TradeWise PH
 
-TradeWise PH is a personal financial education and trading risk management web application for beginner Filipino traders and investors. **Milestones 1 and 2 are complete**: the responsive app shell and six client-side financial calculators are available in the frontend.
+TradeWise PH is a personal trading companion and financial learning project for a beginner exploring Philippine stock trading. Milestones 1 and 2 are complete. Milestone 3 is in progress: a local, assumptions-based Trade Planner supports basic position sizing, scenario estimates, and saved-plan comparison. It is not a brokerage, prediction engine, or financial adviser.
 
 ## Requirements
 
@@ -29,7 +29,7 @@ Decimal.js keeps financial intermediates at 40 significant digits. Currency disp
 
 The six tools cover trading fees, trading risk and position sizing, profit and loss, risk-to-reward, emergency savings, and compound interest. Outputs update from the entered assumptions. Pages include validation, reset and copy actions, formulas, explanations, and risk notes.
 
-The trading fee defaults are illustrative and unverified. Optional source URL and effective-date fields are user notes; TradeWise PH does not verify them. The investment projection assumes a constant hypothetical return and is not a forecast or guarantee. No account, market feed, or transaction connection is made.
+The trading fee defaults are illustrative and unverified. Optional source URL and effective-date fields are user notes; TradeWise PH does not verify them. The investment projection assumes a constant hypothetical return and is not a forecast or guarantee. The Trade Planner uses manually entered prices, a simple adverse slippage assumption, and user-entered board-lot/tick assumptions. Its calculations reuse the trading-fee calculator and use binary search over whole share lots for automatic sizing. The displayed break-even is mathematical; tick adjustment is only applied when the user enters a tick assumption. Loss at a stop may be exceeded due to gaps, liquidity, or failed execution. No account, market feed, or transaction connection is made.
 
 ## Checks
 
@@ -44,4 +44,4 @@ npm run build
 
 ## Scope
 
-Milestone 2 calculations run locally in the browser. Flask, Supabase, authentication, live market APIs, and backend functionality are not included.
+All current features run locally in the browser. Flask, Supabase, authentication, live market APIs, and backend functionality are not included. Trade-plan records are stored in versioned localStorage and are not encrypted or synced.

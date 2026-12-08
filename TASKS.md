@@ -26,9 +26,26 @@
 - [x] Run the production build, lint, type checks, and Vitest checks.
 - [x] Update project documentation.
 
+## Milestone 3 - Trading decision tools (in progress)
+
+- [x] Add Trade Planner navigation, routes, and dashboard quick action.
+- [x] Add manually entered PSE/PHP long-trade assumptions and editable illustrative fees.
+- [x] Reuse the M2 trading-fee calculation engine for fee estimates and break-even.
+- [x] Implement automatic whole-share/board-lot sizing with capital and loss constraints; preserve manual quantities and warn on violations.
+- [x] Add target, stop, capital, risk, break-even, and severe-downside summaries.
+- [x] Add local versioned saved-plan storage, load, duplicate, and delete actions.
+- [x] Add saved-plan comparison and fixed what-if percentage scenarios.
+- [x] Add basic calculation tests and document assumptions.
+- [ ] Complete interactive what-if controls/chart, safety checklist, richer rule-based assessments, and complete CRUD/archive behavior.
+- [ ] Complete mobile and browser review of all Trade Planner routes.
+- [ ] Re-run all checks successfully after the final changes.
+
 ## Future milestones
 
-- [ ] Milestone 3 - Local data service, portfolio, journal, watchlist, and CSV export.
-- [ ] Milestone 4 - Learning center, glossary, broker directory, and learning progress.
-- [ ] Milestone 5 - Settings, accessibility and responsive review, financial validation, and deployment preparation.
-- [ ] Milestone 6 - Backend. Do not begin without explicit approval after frontend review.
+- [ ] Milestone 4 - Trading records and performance analytics.
+- [ ] Milestone 5 - Trading education.
+- [ ] Milestone 6 - Paper trading.
+- [ ] Milestone 7 - Frontend completion.
+- [ ] Milestone 8 - Flask backend.
+- [ ] Milestone 9 - Supabase integration.
+- [ ] Milestone 10 - Final financial audit, security testing, and deployment.
