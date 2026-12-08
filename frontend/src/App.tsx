@@ -15,6 +15,7 @@ const RiskRewardPage = lazy(() => import('@/features/calculators/pages/risk-rewa
 const EmergencyFundPage = lazy(() => import('@/features/calculators/pages/emergency-fund-page').then((module) => ({ default: module.EmergencyFundPage })))
 const CompoundInterestPage = lazy(() => import('@/features/calculators/pages/compound-interest-page').then((module) => ({ default: module.CompoundInterestPage })))
 const TradePlannerPage = lazy(() => import('@/features/trade-planner/page').then((module) => ({ default: module.TradePlannerPage })))
+const RecordsPage = lazy(() => import('@/features/records/pages').then((module) => ({ default: module.RecordsPage })))
 
 export default function App() {
   const { theme, toggleTheme } = useTheme()
@@ -38,9 +39,10 @@ export default function App() {
               <Route path="/calculators/emergency-fund" element={<EmergencyFundPage />} />
               <Route path="/calculators/compound-interest" element={<CompoundInterestPage />} />
               <Route path="/trade-planner/*" element={<TradePlannerPage />} />
-              <Route path="/portfolio" element={<PreviewPage title="Portfolio tracker" />} />
-              <Route path="/journal" element={<PreviewPage title="Trading journal" />} />
-              <Route path="/watchlist" element={<PreviewPage title="Investment watchlist" />} />
+              <Route path="/portfolio/*" element={<RecordsPage />} />
+              <Route path="/journal/*" element={<RecordsPage />} />
+              <Route path="/watchlist/*" element={<RecordsPage />} />
+              <Route path="/analytics" element={<RecordsPage />} />
               <Route path="/learn" element={<PreviewPage title="Learning center" />} />
               <Route path="/brokers" element={<PreviewPage title="Broker directory" />} />
               <Route path="/settings" element={<PreviewPage title="Application settings" />} />

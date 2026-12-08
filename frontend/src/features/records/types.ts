@@ -1,0 +1,6 @@
+export type RecordKind = 'actual' | 'practice'
+export type TransactionType = 'buy' | 'sell'
+export type Transaction = { id:string; schemaVersion:1; type:TransactionType; category:RecordKind; symbol:string; company:string; market:string; currency:string; date:string; quantity:number; price:number; fees:number; feeSource:'estimated'|'actual'; notes:string; createdAt:string; updatedAt:string }
+export type Holding = { assetId:string; symbol:string; company:string; market:string; currency:string; quantity:number; costBasis:number; averageCost:number; currentPrice?:number; priceUpdatedAt?:string; realized:number; fees:number; notes:string }
+export type JournalEntry = { id:string; schemaVersion:1; title:string; symbol:string; market:string; currency:string; category:RecordKind; status:'planned'|'open'|'partially closed'|'closed'|'cancelled'; strategy:string; entryDate:string; exitDate:string; plannedEntry:number; actualEntry:number; target:number; stop:number; actualExit:number; quantity:number; notes:string; lessons:string; linkedPlanId?:string; createdAt:string; updatedAt:string }
+export type WatchItem = { id:string; symbol:string; company:string; market:string; currency:string; price?:number; updatedAt?:string; notes:string }
