@@ -44,7 +44,7 @@ export function LessonView({ lesson, session }: { lesson: Lesson; session: Learn
           : lesson.day === 57 && tool === 'simulator' ? 'fee-inclusive'
           : tool === 'journal' ? 'practice-journal'
           : tool === 'watch' ? 'research-watch' : null
-        return <LinkButton key={tool} to={to + (preset ? '?exercise=' + preset : '')}>{label}</LinkButton>
+        return <LinkButton key={tool} to={to + (tool === 'paper' ? '?practice=1' : preset ? '?exercise=' + preset : '')}>{label}</LinkButton>
       })}</div>
       <Button variant="outline" aria-pressed={exerciseDone} onClick={() => update({ exercises: toggle(data.exercises, lesson.id) })}>{exerciseDone ? 'Undo exercise completion' : 'Mark exercise complete'}</Button>
     </Panel>

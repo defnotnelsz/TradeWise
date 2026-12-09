@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { BookOpen, Calculator, ChevronUp, CircleHelp, LayoutDashboard, MoreHorizontal, PieChart, Settings2, ShieldCheck, Wallet, ClipboardList } from 'lucide-react'
+import { BookOpen, Calculator, ChevronUp, CircleHelp, FlaskConical, LayoutDashboard, MoreHorizontal, PieChart, Settings2, ShieldCheck, Wallet, ClipboardList } from 'lucide-react'
 import { NavLink } from 'react-router-dom'
 
 const primaryItems = [
@@ -9,6 +9,7 @@ const primaryItems = [
   { label: 'Trade Planner', to: '/trade-planner', icon: ClipboardList },
 ]
 const moreItems = [
+  { label: 'Paper Trading', to: '/paper-trading', icon: FlaskConical },
   { label: 'Trading journal', to: '/journal', icon: ShieldCheck },
   { label: 'Watchlist', to: '/watchlist', icon: PieChart },
   { label: 'Learning center', to: '/learn', icon: BookOpen },

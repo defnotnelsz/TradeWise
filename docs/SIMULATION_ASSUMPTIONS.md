@@ -1,0 +1,7 @@
+# Simulation assumptions
+
+All prices are entered by the learner or drawn from explicitly hypothetical scenario sequences. The six scenario sessions cover steady rises, gradual declines, volatility, a downward gap, a sideways market, and repeated costs. Each starts with PHP 10,000 virtual at PHP 100 in a fictional symbol. The scenario ledger is isolated from standard accounts. Learners advance one observation at a time and can pause, archive, restart, or complete the run. Future observations are withheld from the trading view. Each step advances simulation time by one minute.
+
+Manual prices carry an entered Philippine time or use the later of the browser clock and the latest simulated time. Equal timestamps remain in ledger sequence. Equity snapshots are derived after account initialization, every observation and each fill. Fees can make equity decline even when an observation stays constant. The charts display observed points and use Philippine time for monthly groups.
+
+The simulation assumes cash-only long positions and full fills. Liquidity, market depth, order queues, halts, matching priority, fill latency, settlement timing, and corporate actions are outside the model. The board lot and tick defaults are simulation settings. A tick assumption checks the entered order trigger, while a slippage-adjusted fill is a mathematical result. Scenario paths are authored examples. Real historical CSV replay, partial fills and linked target and stop orders are deferred. Study results carry no prediction about future trades.

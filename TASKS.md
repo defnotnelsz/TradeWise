@@ -56,9 +56,18 @@
 - [ ] Connect learning data to the shared trading record backup once available.
 - [ ] Independently review all lesson content and resolve pending regulatory, broker and market references.
 
+## Milestone 6 - Paper trading
+
+- [x] Add ten paper trading routes, configurable virtual capital, and dashboard and tool entry points.
+- [x] Replay account-specific market, order and journal events with market, limit and stop-market execution.
+- [x] Reuse shared fee and weighted-average accounting logic. Validate virtual cash, share reservations, fill idempotency and valuation.
+- [x] Add isolated scenario sessions, performance charts, paper journal and guided Learning Center practice.
+- [x] Add account archive and reset, JSON backup and restore, and CSV exports.
+- [ ] Integrate the combined backup with Milestone 4's trading records once that shared backup exists.
+- [ ] Optional historical CSV replay, partial fills and linked target/stop orders are deferred.
+
 ## Future milestones
 
-- [ ] Milestone 6 - Paper trading.
 - [ ] Milestone 7 - Frontend completion.
 - [ ] Milestone 8 - Flask backend.
 - [ ] Milestone 9 - Supabase integration.

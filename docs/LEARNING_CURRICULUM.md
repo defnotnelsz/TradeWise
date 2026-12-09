@@ -31,3 +31,7 @@ All exercise figures are hypothetical. The emergency fund example uses ₱8,000 
 Calculator presets are temporary. The fee-inclusive planner exercise uses the existing illustrative fees. The simulator reuses trading fee arithmetic for both favorable and unfavorable exits. The journal exercise creates a practice entry only when saved. Watchlist exercises are research drafts. None of the integrations writes an actual portfolio transaction.
 
 The rulebook keeps user-defined constraints and displays them in the Trade Planner for manual review. It does not parse free text into numeric limits or alter existing plans. Financial readiness is an optional reflection with per-topic follow-up links.
+
+Milestone 6 adds paper trading links in phases 4–6. The practice checklist marks actions using confirmed virtual executions, pending or cancelled orders, and saved reflections. A journal reflection and review can be recorded without a profitable result. Opening the practice workspace leaves daily curriculum completion unchanged.
+
+Paper Trading Settings can export a combined learning and paper backup. Restore learning data in Learning Progress and the paper accounts in Paper Trading Settings. Each restore validates the bundle before replacing its own data.

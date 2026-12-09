@@ -7,7 +7,7 @@ import { featuredExercises, lessonBySlug, lessons, phases, toolRoutes } from './
 import { glossary } from './content/glossary'
 import { field, LinkButton, Panel, ProgressSummary, softLink, TextField, tileGrid } from './components'
 import { attemptSummary } from './quiz'
-import { decodeLearning, downloadText, emptyLearning, learningKey, progress, type LearningData, type LearningSession } from './storage'
+import { downloadText, emptyLearning, learningKey, progress, type LearningData, type LearningSession } from './storage'
 
 export function ContinueLearning({ data }: { data: LearningData }) {
   const { next } = progress(data)
@@ -23,7 +23,7 @@ export function LearningHome({ session }: { session: LearningSession }) {
       <p className="text-sm text-muted-foreground">TradeWise Learning Center</p>
       <h1 className="mt-1 max-w-2xl text-3xl font-semibold">Learn to plan and review a trade</h1>
       <p className="mt-2 max-w-2xl text-sm">Start with household finances, then study Philippine stocks and practice with hypothetical examples. Work through the 90 activities at your own pace.</p>
-      <div className="mt-4 flex flex-wrap gap-2"><ContinueLearning data={data} /><LinkButton to="/learn/roadmap">View roadmap</LinkButton></div>
+      <div className="mt-4 flex flex-wrap gap-2"><ContinueLearning data={data} /><LinkButton to="/learn/roadmap">View roadmap</LinkButton><LinkButton to="/paper-trading?practice=1">Paper Trading practice</LinkButton></div>
     </header>
     <div className="grid gap-4 lg:grid-cols-2">
       <Panel title={next ? phases[next.phase][0] : 'Curriculum complete'}>
@@ -130,7 +130,8 @@ function Backup({ session }: { session: LearningSession }) {
       setCandidate(null)
       if (!file) return
       try {
-        const data = decodeLearning(await file.text())
+        const { parseLearningBackup } = await import('@/features/paper-trading/backup')
+        const data = parseLearningBackup(await file.text())
         if (!data) { setMessage('Invalid backup or unsupported version. Your learning data is unchanged.'); return }
         setCandidate(data)
         setMessage('Backup validated. Confirm replacement below.')
@@ -141,6 +142,7 @@ function Backup({ session }: { session: LearningSession }) {
       <Button variant="outline" onClick={() => { setCandidate(null); setMessage('Restore cancelled.') }}>Cancel</Button>
     </div>}
     {message && <p role="status" className="text-sm">{message}</p>}
+    <LinkButton to="/paper-trading/settings">Paper Trading and combined backup</LinkButton>
   </Panel>
 }
 export function ProgressPage({ session }: { session: LearningSession }) {

@@ -1,4 +1,5 @@
 import { DashboardLearning } from '@/features/learning/components'
+import { DashboardPaperTrading } from '@/features/paper-trading/dashboard-card'
 import { ArrowDownRight, ArrowRight, ArrowUpRight, ChevronDown, CircleHelp, Clock3, ShieldCheck, Sparkles, TrendingUp } from 'lucide-react'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
@@ -93,6 +94,7 @@ function Overview() {
         <Card><CardHeader><CardTitle>Quick access</CardTitle><p className="mt-1 text-[11px] text-muted-foreground">Educational estimates from your assumptions</p></CardHeader><CardContent className="grid grid-cols-2 gap-2"><Link to="/trade-planner" className="col-span-2 flex items-center justify-between rounded-xl border border-primary/30 bg-primary/5 px-3 py-3 text-xs font-semibold text-primary">Plan a hypothetical trade<ArrowRight size={13}/></Link>{[['Trading fees','/calculators/trading-fees'],['Position sizing','/calculators/trading-risk'],['Profit & loss','/calculators/profit-loss'],['Emergency fund','/calculators/emergency-fund']].map(([label,to])=><Link key={to} to={to} className="flex items-center justify-between rounded-xl border border-border px-3 py-3 text-xs font-medium transition hover:border-primary/40 hover:bg-muted">{label}<ArrowRight size={13} className="text-muted-foreground"/></Link>)}</CardContent></Card>
       </section>
 
+      <section className="mt-4" aria-label="Paper Trading virtual summary"><DashboardPaperTrading /></section>
       <section className="mt-4 grid gap-4 pb-8 xl:grid-cols-[1.55fr_1fr]">
         <DashboardLearning />
         <div className="flex items-center justify-center gap-2 px-3 text-center text-[10px] text-muted-foreground"><CircleHelp size={13}/><span>Made for learning. Not financial advice or a recommendation to trade.</span></div>

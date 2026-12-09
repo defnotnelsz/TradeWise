@@ -1,0 +1,21 @@
+export const scenarios = [
+  { id: 'rise', name: 'Steady price increase', prices: [100, 102, 105, 108, 110],
+    objective: 'Compare gross gains, fees and different exit decisions.',
+    tasks: 'Make a virtual purchase and close the position after at least one observation.', reflection: 'How did fees and timing change your outcome?' },
+  { id: 'decline', name: 'Gradual price decline', prices: [100, 98, 95, 92, 90],
+    objective: 'Practice choosing a quantity and modeling a loss before committing virtual cash.',
+    tasks: 'Preview a position, consider a stop, and compare the planned loss with the actual modeled loss.', reflection: 'Which part of the plan could you control?' },
+  { id: 'volatile', name: 'Volatile market', prices: [100, 105, 97, 108, 94, 103],
+    objective: 'Observe how large changes affect unrealized returns and decisions.',
+    tasks: 'Place and cancel an unfilled limit order. Observe the equity after several steps.', reflection: 'When did changing prices make you want to depart from the plan?' },
+  { id: 'gap', name: 'Price gap', prices: [100, 98, 90, 92, 87],
+    objective: 'Observe why a stop can execute below the trigger.',
+    tasks: 'Buy the fictional stock, reserve it with a stop-market sell at PHP 95, then advance.', reflection: 'How did the observed fill compare with the trigger?' },
+  { id: 'sideways', name: 'Sideways market', prices: [100, 101, 99, 100, 102, 98, 100],
+    objective: 'Test whether small price changes cover a round trip’s fees.',
+    tasks: 'Preview fees at different lot sizes and compare results after a virtual round trip.', reflection: 'How large a price change was needed to cover costs?' },
+  { id: 'costs', name: 'Repeated trading costs', prices: [100, 101, 100, 101, 100, 101],
+    objective: 'Compare cumulative gross and net outcomes for repeated trades.',
+    tasks: 'Compare the total fees from successive small virtual trades with the gross results.', reflection: 'When did fees account for most of the price movement?' },
+] as const
+export const scenarioSymbol = (id: string) => 'SIM-' + id.toUpperCase()

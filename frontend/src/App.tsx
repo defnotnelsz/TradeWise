@@ -17,6 +17,7 @@ const CompoundInterestPage = lazy(() => import('@/features/calculators/pages/com
 const TradePlannerPage = lazy(() => import('@/features/trade-planner/page').then((module) => ({ default: module.TradePlannerPage })))
 const RecordsPage = lazy(() => import('@/features/records/pages').then((module) => ({ default: module.RecordsPage })))
 const LearningPage = lazy(() => import('@/features/learning/page').then(module => ({ default: module.LearningPage })))
+const PaperTradingPage = lazy(() => import('@/features/paper-trading/page').then(module => ({ default: module.PaperTradingPage })))
 
 function ExerciseRoute({ Page }: { Page: React.ComponentType }) {
   const { search } = useLocation()
@@ -45,6 +46,7 @@ export default function App() {
               <Route path="/calculators/emergency-fund" element={<ExerciseRoute Page={EmergencyFundPage} />} />
               <Route path="/calculators/compound-interest" element={<CompoundInterestPage />} />
               <Route path="/trade-planner/*" element={<ExerciseRoute Page={TradePlannerPage} />} />
+              <Route path="/paper-trading/*" element={<PaperTradingPage />} />
               <Route path="/portfolio/*" element={<RecordsPage />} />
               <Route path="/journal/*" element={<ExerciseRoute Page={RecordsPage} />} />
               <Route path="/watchlist/*" element={<ExerciseRoute Page={RecordsPage} />} />

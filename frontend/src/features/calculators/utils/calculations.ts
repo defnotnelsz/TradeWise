@@ -41,7 +41,9 @@ function boundedPercent(value: number, label: string, max = 100): void {
 
 type DecimalFeeBreakdown = { commission: Decimal; vat: Decimal; exchangeFee: Decimal; clearingFee: Decimal; transactionTax: Decimal; additionalCharges: Decimal; total: Decimal }
 
-function feeBreakdown(value: Decimal, input: TradingFeeInputs, side: 'buy' | 'sell'): DecimalFeeBreakdown {
+type FeeRates = Omit<TradingFeeInputs, 'purchasePrice' | 'sellingPrice' | 'quantity'>
+
+function feeBreakdown(value: Decimal, input: FeeRates, side: 'buy' | 'sell'): DecimalFeeBreakdown {
   const commission = Decimal.max(decimal(input.minimumCommission), value.mul(input.commissionPercent).div(100))
   const vat = commission.mul(input.vatPercent).div(100)
   const exchangeFee = value.mul(input.exchangeFeePercent).div(100)
@@ -92,6 +94,12 @@ export function calculateTradingFees(input: TradingFeeInputs): TradingFeeResult 
   positive(input.sellingPrice, 'Selling price')
   positive(input.quantity, 'Quantity')
   if (!Number.isInteger(input.quantity)) throw new RangeError('Number of shares must be a whole number.')
+  validateFeeRates(input)
+
+  return tradingFeeResult(input)
+}
+
+function validateFeeRates(input: FeeRates) {
   nonNegative(input.minimumCommission, 'Minimum commission')
   boundedPercent(input.commissionPercent, 'Commission rate')
   boundedPercent(input.vatPercent, 'VAT rate')
@@ -100,7 +108,15 @@ export function calculateTradingFees(input: TradingFeeInputs): TradingFeeResult 
   boundedPercent(input.transactionTaxPercent, 'Transaction tax rate')
   nonNegative(input.additionalBuyingCharges, 'Additional buying charges')
   nonNegative(input.additionalSellingCharges, 'Additional selling charges')
+}
 
+export function calculateExecutionFee(gross: Decimal, rates: FeeRates, side: 'buy' | 'sell') {
+  if (!gross.isFinite() || gross.lte(0)) throw new RangeError('Gross transaction value must be positive and finite.')
+  validateFeeRates(rates)
+  return feeBreakdown(gross, rates, side)
+}
+
+function tradingFeeResult(input: TradingFeeInputs): TradingFeeResult {
   const purchaseValueDecimal = decimal(input.purchasePrice).mul(input.quantity)
   const sellingValueDecimal = decimal(input.sellingPrice).mul(input.quantity)
   const buyingFeeDecimals = feeBreakdown(purchaseValueDecimal, input, 'buy')

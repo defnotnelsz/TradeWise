@@ -37,6 +37,12 @@ Open `/learn` for 90 activities across six phases, a searchable trading glossary
 
 Use `/learn/progress` to export or restore learning data. The shared trading record backup is still pending. See the [curriculum and scoring](docs/LEARNING_CURRICULUM.md), [educational sources](docs/EDUCATIONAL_SOURCES.md) and [market and broker references](docs/MARKET_REFERENCE.md).
 
+## Paper Trading
+
+Open `/paper-trading` to create a virtual PHP account. Add a hypothetical simulated price, review fees and available buying power, then submit a market, limit, or stop-market sell order. Isolated scenarios let you practice against fictional price paths. Use Settings to archive accounts, export JSON, or restore validated data. The combined learning and paper bundle uses separate restore controls in each workspace.
+
+See [paper trading architecture](docs/PAPER_TRADING.md), [order execution and risk checks](docs/ORDER_EXECUTION.md), and [simulation assumptions](docs/SIMULATION_ASSUMPTIONS.md).
+
 ## Checks
 
 Run these from `frontend/`:

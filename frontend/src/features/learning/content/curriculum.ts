@@ -27,6 +27,7 @@ export const toolRoutes = {
   readiness: ['/learn/readiness', 'Financial Readiness'],
   brokers: ['/brokers', 'Broker Directory'],
   market: ['/learn/philippine-market', 'Philippine Market Guide'],
+  paper: ['/paper-trading', 'Paper Trading practice'],
 } as const
 type ToolId = keyof typeof toolRoutes
 const toolsByDay: Partial<Record<number, ToolId[]>> = {
@@ -34,10 +35,10 @@ const toolsByDay: Partial<Record<number, ToolId[]>> = {
   18: ['market'], 23: ['brokers'], 27: ['fees'], 28: ['market'], 29: ['watch'], 30: ['fees','brokers'],
   38: ['watch'], 45: ['watch'], 46: ['planner'], 49: ['simulator'], 50: ['pnl'], 51: ['size'],
   52: ['fees'], 53: ['rr'], 54: ['size','planner'], 55: ['fees'], 56: ['planner'], 57: ['simulator'],
-  58: ['journal'], 59: ['journal'], 60: ['planner','journal'], 62: ['size'], 63: ['planner'],
-  66: ['portfolio'], 74: ['planner','readiness'], 75: ['planner'], 76: ['journal'], 77: ['portfolio'],
+  58: ['paper','journal'], 59: ['journal','paper'], 60: ['planner','journal','paper'], 62: ['size','paper'], 63: ['planner'],
+  66: ['portfolio'], 74: ['planner','readiness','paper'], 75: ['planner'], 76: ['journal','paper'], 77: ['portfolio'],
   78: ['analytics'], 81: ['analytics'], 83: ['fees'], 84: ['portfolio'], 85: ['planner','journal'],
-  87: ['journal'], 89: ['readiness'], 90: ['analytics','readiness'],
+  87: ['journal','paper'], 89: ['readiness'], 90: ['analytics','readiness','paper'],
 }
 
 const phaseSources: SourceId[][] = [['bsp','budget'], ['pse','terms'], ['filings','edge','terms'], ['orders','pse'], ['investing','orders'], ['investing','terms']]

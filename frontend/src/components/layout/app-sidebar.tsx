@@ -1,4 +1,4 @@
-import { BookOpen, Calculator, CircleHelp, LayoutDashboard, PanelLeftClose, PanelLeftOpen, PieChart, Settings2, ShieldCheck, Wallet, ClipboardList } from 'lucide-react'
+import { BookOpen, Calculator, CircleHelp, FlaskConical, LayoutDashboard, PanelLeftClose, PanelLeftOpen, PieChart, Settings2, ShieldCheck, Wallet, ClipboardList } from 'lucide-react'
 import { NavLink } from 'react-router-dom'
 import { Brand } from '@/components/brand'
 import { Button } from '@/components/ui/button'
@@ -13,6 +13,7 @@ const groups = [
     { label: 'Trading journal', to: '/journal', icon: ShieldCheck },
   ] },
   { title: 'Learn & explore', items: [
+    { label: 'Paper Trading', to: '/paper-trading', icon: FlaskConical },
     { label: 'Learning center', to: '/learn', icon: BookOpen },
     { label: 'Broker directory', to: '/brokers', icon: CircleHelp },
   ] },
